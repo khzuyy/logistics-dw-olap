@@ -1,0 +1,27 @@
+# Ignore everything in the root course folder by default
+/*
+
+# Only track Data Warehouse & OLAP project files
+!/.gitignore
+!/README.md
+!/DatasetIS217/
+!/Logistics_SSIS_DW/
+!/Logistics_SSAS_DW/
+!/Logistics_Report.pbix
+
+# Ignore Visual Studio / SSIS / SSAS / IDE build & user files
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/__pycache__/
+*.user
+*.suo
+*.dtproj.user
+*.dwproj.user
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Avoid duplicating the root SQLite DB (keep processed_dw/logistics_dw.db)
+/DatasetIS217/logistics_dw.db

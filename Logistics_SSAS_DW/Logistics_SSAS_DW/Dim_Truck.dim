@@ -1,0 +1,323 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="a867b574-8137-4e20-b856-16dbbc9f0998" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Dim Truck</ID>
+  <Name>Dim_Truck</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="3" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2848" scrolltop="-5088" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="9779" y="15177" backcolor="16777215" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Truck" left="20" top="0" logicalid="2" controlid="1" masterid="0" hint1="0" hint2="0" width="4043" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000cb0f000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_Dim_Truck" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-2848</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-5088</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="b1bb7f2f-d3ac-4b19-bceb-2ac5c1aada15">
+    <DataSourceViewID>DSV_Logistics_DW</DataSourceViewID>
+  </Source>
+  <UnknownMember>Visible</UnknownMember>
+  <ErrorConfiguration dwd:design-time-name="5513f3f9-b789-4ac3-9d44-0024bd3e2a8d">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="a02eb161-2f95-4d85-961e-e191a5bb7e98">
+      <ID>Truck Key</ID>
+      <Name>Truck Key</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="33537d05-a77d-4c8f-a447-8f6750bb7a53">
+          <DataType>Integer</DataType>
+          <NullProcessing>UnknownMember</NullProcessing>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c9d0c156-d102-4451-bf07-b57ecfdcd225">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>truck_key</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="3bdebc03-1b16-4402-9a21-501841513989">
+          <AttributeID>Truck Id</AttributeID>
+          <Name>Truck Id</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="a348a513-b33f-4a97-b4d9-a5fb24a7f60e">
+          <AttributeID>Unit Number</AttributeID>
+          <Name>Unit Number</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="211f8330-1d6c-457d-a3a5-bff00b246f64">
+          <AttributeID>Make</AttributeID>
+          <Name>Make</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="93c57653-6954-4f6c-9c74-fad744d6c4eb">
+          <AttributeID>Model Year</AttributeID>
+          <Name>Model Year</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="4a7989c7-ec8a-409f-9394-31c40ad40a84">
+          <AttributeID>Truck Age</AttributeID>
+          <Name>Truck Age</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="29e02e02-f7d4-4903-b64a-e1050094f2c5">
+          <AttributeID>Tank Capacity Gallons</AttributeID>
+          <Name>Tank Capacity Gallons</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="ff5d4474-aad0-4cf6-81c8-bebcbb7b3963">
+          <AttributeID>Fuel Type</AttributeID>
+          <Name>Fuel Type</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="c5afa873-5f5a-4e0d-966a-9ce4f929e351">
+          <AttributeID>Status</AttributeID>
+          <Name>Status</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="0eb35e51-8ca2-4363-9d39-2e6694e37f1b">
+          <AttributeID>Home Terminal</AttributeID>
+          <Name>Home Terminal</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="32223319-4e57-4246-8d57-8b56668fdbfb">
+      <ID>Truck Id</ID>
+      <Name>Truck Id</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="68fd0bad-a0f3-48a5-b575-e79920938d73">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="89eb057a-e22c-459f-b86e-a33812308843">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>truck_id</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="70077a40-b0b5-4984-adaf-956eda203ff2">
+      <ID>Unit Number</ID>
+      <Name>Unit Number</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="ebed4cbd-3635-44b5-b894-89ecbea7c425">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="40355c91-0c71-4256-8590-6bc7f8e7e055">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>unit_number</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="13d9640d-d9e9-49c2-b1aa-715b16c31e8a">
+      <ID>Make</ID>
+      <Name>Make</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="2464df05-4d8d-47f0-84ef-864b5e2d0fbb">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3390f921-9617-4c35-bcb9-e62e95b785c0">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>make</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="28c0fe15-c017-4586-a807-1f02334101ed">
+      <ID>Model Year</ID>
+      <Name>Model Year</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="7b44d26c-3ee4-4ae4-a379-90cf9fa74557">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c5fb26c0-664f-4a0b-9fa8-c39ab10bbe17">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>model_year</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="32a6d696-933e-4363-9f95-78ebf18cad67">
+      <ID>Truck Age</ID>
+      <Name>Truck Age</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="da9f5dd6-31a4-4f6b-ae76-d47e8204790b">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3d10f187-5f12-48f3-ad3b-2c60a56377f3">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>truck_age</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="d110db4a-9019-4ce2-ac1d-9423a20c3a22">
+      <ID>Tank Capacity Gallons</ID>
+      <Name>Tank Capacity Gallons</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6d6ac5c3-5c3e-4e42-932b-28153d0e8338">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="fbe515cb-be66-4954-9ffc-cca598f9b2d9">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>tank_capacity_gallons</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="1009c15f-038a-4068-bab2-e4d975972121">
+      <ID>Fuel Type</ID>
+      <Name>Fuel Type</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="c3f7f86a-4a91-4470-85e1-2d382a03fdec">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="254270a3-88a0-4d04-9c2e-c1726698bcef">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>fuel_type</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4de2209e-d1f4-478b-8237-51e0837a0b8e">
+      <ID>Status</ID>
+      <Name>Status</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="d63c106d-1a23-4c35-b217-c155ace74fe1">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="03667ce1-e2e1-4218-8b22-83de9af94c8e">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>status</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="eb9fabc6-f40f-48d3-a5d4-c0f6b1fa8df0">
+      <ID>Home Terminal</ID>
+      <Name>Home Terminal</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="ae01906c-bb4c-445a-87d6-bea8be1cbdfb">
+          <DataType>WChar</DataType>
+          <DataSize>100</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="50972f6f-eeb4-46ec-a2f1-0ee48c3feabd">
+            <TableID>dbo_Dim_Truck</TableID>
+            <ColumnID>home_terminal</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="faa6376a-5cc8-41a2-822c-22d40413b35e">
+      <ID>Hierarchy</ID>
+      <Name>Truck Hierarchy</Name>
+      <Levels>
+        <Level dwd:design-time-name="33c69703-e0d5-43ef-ab6a-a2cb5541d500">
+          <ID>Home Terminal</ID>
+          <Name>Home Terminal</Name>
+          <SourceAttributeID>Home Terminal</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="3abb05d0-dfeb-4404-9fcd-fd5a5da55324">
+          <ID>Fuel Type</ID>
+          <Name>Fuel Type</Name>
+          <SourceAttributeID>Fuel Type</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="34eabf45-6286-4c9f-85e8-8a457a83ac5d">
+          <ID>Make</ID>
+          <Name>Make</Name>
+          <SourceAttributeID>Make</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="c388782c-dbec-4f62-bd74-afff87f3b124">
+          <ID>Model Year</ID>
+          <Name>Model Year</Name>
+          <SourceAttributeID>Model Year</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="be53bc53-e9da-40a1-a27e-66a5ab5113fd">
+          <ID>Unit Number</ID>
+          <Name>Unit Number</Name>
+          <SourceAttributeID>Unit Number</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

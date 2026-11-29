@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37827.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "Logistics_SSAS_DW", "Logistics_SSAS_DW\Logistics_SSAS_DW.dwproj", "{7DB941D8-9D30-FDCD-E856-5C194D666084}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7DB941D8-9D30-FDCD-E856-5C194D666084}.Development|Default.ActiveCfg = Development
+		{7DB941D8-9D30-FDCD-E856-5C194D666084}.Development|Default.Build.0 = Development
+		{7DB941D8-9D30-FDCD-E856-5C194D666084}.Development|Default.Deploy.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B5260259-7172-432E-A463-FB4B2CDD49EA}
+	EndGlobalSection
+EndGlobal
