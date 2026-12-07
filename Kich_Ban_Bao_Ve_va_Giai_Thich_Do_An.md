@@ -96,30 +96,38 @@
 
 ---
 
-## 5. Bộ 10 câu hỏi phản biện giảng viên hay hỏi & Cách trả lời chuẩn
+## 5. Bộ 14 câu hỏi phản biện giảng viên hay hỏi & Cách trả lời chuẩn
 
 ### Nhóm Phần 1 (SSIS & Data Warehouse)
 1. **Tại sao trong SSIS lại đặt `Execute SQL Task` chạy `TRUNCATE TABLE` trước `Data Flow Task`?**
    - *Trả lời:* Để đảm bảo gói SSIS có tính **idempotent** (chạy lại nhiều lần cho kết quả sạch như nhau, không bị nhân đôi 85.410 dòng thành 170.820 dòng hay lỗi trùng khóa chính).
-2. **Tại sao phải dùng Surrogate Key (`customer_key`, `driver_key`...) và bản ghi Unknown `-1` thay vì dùng thẳng mã gốc (`driver_id`)?**
+2. **Tại sao trong SQL Server `Logistics_DW` không có FK constraint vật lý (`sys.foreign_keys = 0`), và làm sao `TRUNCATE` + `Multicast` nạp song song Fact với 5 bảng Dim cùng lúc được?**
+   - *Trả lời:* Nhóm chủ động không đặt FK vật lý ở tầng SQL Server để tận dụng tốc độ **Fast Load** và nạp song song qua `Multicast` trong SSIS; toàn vẹn khóa ngoại đã được kiểm soát chặt từ bước làm sạch ETL (**0 giá trị NULL** trên cả 5 FK, thiếu tài xế/xe được gán Unknown `-1`) và thiết lập quan hệ Star Schema rõ ràng ở tầng **DSV / Dimension Usage trong SSAS**. Nếu triển khai trên Production có FK vật lý, quy trình chuẩn sẽ tách thành 2 Data Flow tuần tự: xóa Fact → nạp 5 bảng Dim trước → nạp Fact sau.
+3. **Tại sao phải dùng Surrogate Key (`customer_key`, `driver_key`...) và bản ghi Unknown `-1` thay vì dùng thẳng mã gốc (`driver_id`)?**
    - *Trả lời:* Surrogate Key kiểu số nguyên (`INT`) giúp JOIN bảng Fact và xử lý Cube SSAS nhanh hơn nhiều so với chuỗi (`VARCHAR`), tách biệt khỏi hệ thống OLTP gốc. Bản ghi Unknown `-1` xử lý các chuyến thuê xe ngoài/thiếu tài xế (`NULL` FK) để không làm mất dòng doanh thu khi INNER JOIN trong OLAP.
-3. **Tại sao dùng `Sort` bật `Remove rows with duplicate sort values` trên 5 nhánh Dimension?**
+4. **Tại sao dùng `Sort` bật `Remove rows with duplicate sort values` trên 5 nhánh Dimension?**
    - *Trả lời:* Vì đầu vào là file phẳng `logistics_master.csv` gồm 85.410 dòng (mỗi khách hàng/xe/ngày lặp lại hàng trăm lần). Thành phần `Sort` bật khử trùng giúp tự động rút trích đúng danh sách khóa duy nhất nạp vào 5 bảng Dimension trong 1 luồng Data Flow duy nhất.
 
 ### Nhóm Phần 2 (SSAS, MDX & Report)
-4. **Phân biệt nhanh Slice, Dice, Roll-up, Drill-down và Pivot trong bài của em?**
+5. **Tại sao trong ảnh thiết kế SSAS (Phần 2a), 4 Hierarchy (`Customer`, `Driver`, `Truck`, `Facility`) có dấu tam giác chấm than màu vàng còn `Calendar Hierarchy` thì không?**
+   - *Trả lời:* Đó là cảnh báo tối ưu hiệu năng (*Attribute relationships do not exist between one or more levels*), không phải lỗi sai số liệu. `Dim_Time` đã khai báo chuỗi quan hệ 1–n `Full Date → Month Name → Quarter → Year` trong tab *Attribute Relationships* nên không có cảnh báo; 4 chiều kia hiện nối trực tiếp về Surrogate Key — nếu khai báo thêm dây chuyền Attribute Relationships sẽ giúp SSAS tạo Aggregation và truy vấn Drill-down nhanh hơn.
+6. **Phân biệt nhanh Slice, Dice, Roll-up, Drill-down và Pivot trong bài của em?**
    - *Trả lời:* **Roll-up** cuộn từ cấp chi tiết lên tổng quát (`Quarter → Year` ở Q1); **Drill-down** khoan sâu ngược lại (`Year 2024 → 4 Quý` ở Q2); **Slice** cố định 1 chiều (`Year = 2024` ở Q3); **Dice** lọc đồng thời nhiều chiều (`Year IN {2023,2024}` × `Contract/Dedicated` × `VIP` ở Q4); **Pivot** xoay trục Dòng ↔ Cột (`Freight Type ↔ Year` ở Q5).
-5. **Làm sao chứng minh báo cáo Excel và Power BI kết nối thật tới SSAS chứ không phải import file CSV?**
+7. **Làm sao chứng minh báo cáo Excel và Power BI kết nối thật tới SSAS chứ không phải import file CSV?**
    - *Trả lời:* Chỉ thẳng góc dưới phải Power BI có chữ **`Live connection: Connected`** (và bên trái không có tab Data View/Model View để chỉnh bảng như Import mode); bấm đổi Slicer năm trên cả 2 công cụ cho thấy số liệu khớp 100% từng đồng lẻ với kết quả chạy MDX trên SSMS.
-6. **Tại sao ở Report 1 (Top 10 khách hàng) lúc đầu nếu thêm `Customer Type` lại lệch giữa Excel và Power BI?**
+8. **Tại sao ở Report 1 (Top 10 khách hàng) lúc đầu nếu thêm `Customer Type` lại lệch giữa Excel và Power BI?**
    - *Trả lời:* Vì cùng một tên khách hàng (như `First Group`) có thể ký nhiều loại hợp đồng (`Contract`, `Dedicated`, `Spot`). Excel hiểu Top 10 theo **từng nhóm `Customer Type`** (ra 30 dòng), còn Power BI lấy **Top 10 toàn cục rồi tách theo Type** (ra 20 dòng). Do đó nhóm chỉ giữ `Customer Name` ở Report 1 để khớp tuyệt đối 100% với câu MDX 7 (đúng 10 dòng, tổng 59,24M).
 
 ### Nhóm Phần 3 (Data Mining & Feature Selection)
-7. **Tại sao phải chạy Feature Selection? Nó giúp ích cụ thể gì trong bài của em?**
+9. **Tại sao phải chạy Feature Selection? Nó giúp ích cụ thể gì trong bài của em?**
    - *Trả lời:* Bảng khai phá có 19 đặc trưng đầu vào, trong đó 14 biến là nhiễu. Cả 3 họ thuật toán (Filter ANOVA/MI + Wrapper RFE + Embedded RF) đồng thuận giữ đúng 5 biến cốt lõi. Sau khi loại 14 biến nhiễu, **Random Forest tăng từ 83,38% lên 84,45% (+1,07%), giảm độ sâu từ 18 xuống 14 và nhanh hơn 31%**; **Naive Bayes tăng +0,60%, nhanh hơn 31%**; **Decision Tree giữ nguyên 83,01% nhưng giảm 74% số chiều và nhanh hơn 44%**.
-8. **Tại sao Random Forest lại tăng độ chính xác sau Feature Selection còn Decision Tree thì giữ nguyên?**
-   - *Trả lời:* Vì ở mỗi nút chia, Random Forest chỉ chọn ngẫu nhiên $\sqrt{p}$ đặc trưng. Khi 14/19 biến là nhiễu (~74%), nhiều cây con bị bốc trúng toàn biến vô nghĩa nên yếu đi; bỏ 14 biến nhiễu giúp mọi cây con đều chia trên 5 biến chất lượng cao. Còn Decision Tree luôn xét hết cả 19 biến ở mỗi nút nên tự bỏ qua biến nhiễu từ đầu.
-9. **Tại sao không đưa `total_revenue` hay `fuel_gallons_used` vào làm đầu vào dự đoán `profit_level`?**
-   - *Trả lời:* Vì `operating_profit = total_revenue - estimated_fuel_cost`. Đưa vào sẽ gây **Data Leakage (rò rỉ dữ liệu)**, cho Accuracy ~99–100% ảo nhưng vô dụng ngoài thực tế vì trước khi xe chạy ta chưa có hóa đơn cuối cùng.
-10. **Tại sao Naive Bayes (80,70%) thấp hơn Random Forest (84,45%) và tại sao lớp `Medium` có F1 thấp nhất (~73–76%)?**
+10. **Tại sao Random Forest lại tăng độ chính xác sau Feature Selection còn Decision Tree thì giữ nguyên?**
+    - *Trả lời:* Vì ở mỗi nút chia, Random Forest chỉ chọn ngẫu nhiên $\sqrt{p}$ đặc trưng. Khi 14/19 biến là nhiễu (~74%), nhiều cây con bị bốc trúng toàn biến vô nghĩa nên yếu đi; bỏ 14 biến nhiễu giúp mọi cây con đều chia trên 5 biến chất lượng cao. Còn Decision Tree luôn xét hết cả 19 biến ở mỗi nút nên tự bỏ qua biến nhiễu từ đầu.
+11. **Phát hiện đa cộng tuyến `r = 0,99` giữa `actual_distance_miles` và `actual_duration_hours`, sao sau Feature Selection vẫn giữ cả hai? Và sao `idle_time_hours` có F-score chỉ `5,7` vẫn lọt Top 5?**
+    - *Trả lời:* Nhóm giữ nguyên kết quả đồng thuận tự động Top 5 (`RFE#1`) để đảm bảo tính khách quan: với mô hình cây (**Decision Tree / Random Forest**), đa cộng tuyến không làm giảm độ chính xác (84,45%), còn với **Naive Bayes** chính đa cộng tuyến này giải thích vì sao Naive Bayes chỉ đạt 80,70%. Riêng `idle_time_hours`, ANOVA F-test chỉ đo tuyến tính đơn biến nên thấp (`5,7`), nhưng trong Random Forest/RFE nó tương tác phi tuyến với `idle_time_ratio` để tái tạo thông tin thời gian chạy nên đạt `RF Importance = 0,0109 > average_mpg = 0,0055`.
+12. **Tại sao Classification cấm đưa `operating_profit` vì sợ Data Leakage, mà K-Means lại đưa vào? Và sao không chọn `k = 2` khi Silhouette cao hơn (`0,377` vs `0,284`)?**
+    - *Trả lời:* K-Means là **phân tích mô tả / phân khúc lịch sử (*Descriptive Analytics*)** chia các chuyến đã thực hiện theo hiệu quả kinh doanh (tương tự mô hình RFM đưa Monetary vào phân cụm), khác hoàn toàn với **dự đoán (*Predictive Classification*)** nơi phải giấu biến tài chính để chống Data Leakage. Về $k = 3$: chọn $k = 2$ chỉ tách thô Ngắn/Dài làm mất nhóm trung gian chiếm 40,9% chuyến hàng; kết hợp điểm gãy Elbow (181.656 → 143.717) và tính ứng dụng quản trị, $k = 3$ tách rõ 3 phân khúc hành động riêng biệt.
+13. **Tại sao không đưa `total_revenue` hay `fuel_gallons_used` vào làm đầu vào dự đoán `profit_level`?**
+    - *Trả lời:* Vì `operating_profit = total_revenue - estimated_fuel_cost`. Đưa vào sẽ gây **Data Leakage (rò rỉ dữ liệu)**, cho Accuracy ~99–100% ảo nhưng vô dụng ngoài thực tế vì trước khi xe chạy ta chưa có hóa đơn cuối cùng.
+14. **Tại sao Naive Bayes (80,70%) thấp hơn Random Forest (84,45%) và tại sao lớp `Medium` có F1 thấp nhất (~73–76%)?**
     - *Trả lời:* Naive Bayes giả định các đặc trưng độc lập nhau nhưng dữ liệu có đa cộng tuyến cực mạnh `r = 0,99` giữa `distance` và `duration` + quan hệ phi tuyến của `idle_time_ratio`. Còn lớp `Medium` nằm kẹp giữa 2 ranh giới cắt (`902 miles` và `1.681 miles`, thấy rõ trên Boxplot `06`) nên chịu chồng lấn ở cả 2 phía do đơn giá cước (`revenue_per_mile`) dao động từ \$1,37 đến \$5,55/mile, trong khi hai lớp cực trị `Low` và `High` gần như không bao giờ nhầm chéo (chỉ 1/16.413 chuyến).
