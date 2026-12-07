@@ -1,13 +1,26 @@
 # Ignore everything in the root course folder by default
 /*
 
-# Only track Data Warehouse & OLAP project files
+# Track Data Warehouse, OLAP, Report & Data Mining project files
 !/.gitignore
 !/README.md
 !/DatasetIS217/
 !/Logistics_SSIS_DW/
 !/Logistics_SSAS_DW/
-!/Logistics_Report.pbix
+!/Logistics_DataMining/
+!/images/
+!/Logistics_MDX_Queries.mdx
+!/Logistics_Reports_Excel.xlsx
+!/Logistics_Reports_SSAS.pbix
+!/Bao_Cao_Do_An_Kho_Du_Lieu_va_OLAP_IS217.docx
+!/Kich_Ban_Bao_Ve_va_Giai_Thich_Do_An.md
+!/Bao_Cao_Phan_1_SSIS.md
+!/Huong_Dan_Phan_2_SSAS_va_Report.md
+
+# Ignore archive/draft screenshots and OS metadata
+/images/_archive_cu_bo_qua/
+desktop.ini
+**/desktop.ini
 
 # Ignore Visual Studio / SSIS / SSAS / IDE build & user files
 **/bin/

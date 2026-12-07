@@ -1,4 +1,4 @@
-﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="8d0b3bc8-bfd9-4216-9ef5-bd0dca27952e" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="27ef05db-c3c8-4492-bd6e-ccb7c7384625" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
   <ID>DSV_Logistics_DW</ID>
   <Name>DSV_Logistics_DW</Name>
   <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
@@ -18,7 +18,6 @@
     </Annotation>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
-      <Value></Value>
     </Annotation>
     <Annotation>
       <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
@@ -32,7 +31,7 @@
             <Name>_ALL_TABLES_</Name>
             <DiagramLayout>
               <dds>
-                <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="24" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-5000" scrolltop="-1465" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="27453" y="16468" backcolor="16777215" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+                <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="24" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-2882" scrolltop="609" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="85" x="27453" y="16425" backcolor="16777215" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
                   <font>
                     <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61" />
                   </font>
@@ -87,7 +86,7 @@
                   </layoutobject>
                   <shape groupshapeid="0" groupnode="0" />
                 </ddscontrol>
-                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Truck" left="7395" top="0" logicalid="16" controlid="5" masterid="0" hint1="0" hint2="0" width="4043" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Dim_Truck" left="7395" top="872" logicalid="16" controlid="5" masterid="0" hint1="0" hint2="0" width="4043" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
                   <control>
                     <ddsxmlobjectstreaminitwrapper binary="000e0000cb0f000088130000" />
                   </control>
@@ -165,7 +164,7 @@
                     <point x="11862" y="9900" />
                   </connector>
                 </ddscontrol>
-                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="9017" top="4501" logicalid="21" controlid="10" masterid="0" hint1="0" hint2="0" width="799" height="3199" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+                <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="9017" top="5373" logicalid="21" controlid="10" masterid="0" hint1="0" hint2="0" width="799" height="2327" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
                   <control>
                     <ddsxmlobj>
                       <polyline endtypedst="6" endtypesrc="3" usercolor="0" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
@@ -179,9 +178,9 @@
                     </ddsxmlobj>
                   </layoutobject>
                   <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="1" sourceattachpoint="7" destattachpoint="8" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
-                    <point x="9416" y="5000" />
-                    <point x="9416" y="6200" />
-                    <point x="9417" y="6200" />
+                    <point x="9416" y="5872" />
+                    <point x="9416" y="6272" />
+                    <point x="9417" y="6272" />
                     <point x="9417" y="7400" />
                   </connector>
                 </ddscontrol>
@@ -209,11 +208,11 @@
 </DiagramLayout>
             <ShowRelationshipNames>False</ShowRelationshipNames>
             <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
-            <DiagramViewPortLeft>-5000</DiagramViewPortLeft>
-            <DiagramViewPortTop>-1465</DiagramViewPortTop>
+            <DiagramViewPortLeft>-2882</DiagramViewPortLeft>
+            <DiagramViewPortTop>609</DiagramViewPortTop>
             <DiagramBoundingLeft>0</DiagramBoundingLeft>
             <DiagramBoundingTop>0</DiagramBoundingTop>
-            <DiagramZoom>75</DiagramZoom>
+            <DiagramZoom>85</DiagramZoom>
           </Diagram>
         </Layouts>
       </Value>
@@ -225,7 +224,7 @@
       <xs:element name="DSV_Logistics_DW" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="df78a951-dd87-4d77-8108-782baca5e0fb">
         <xs:complexType>
           <xs:choice minOccurs="0" maxOccurs="unbounded">
-            <xs:element name="dbo_Fact_Deliveries" msprop:design-time-name="1b370c42-93a5-4770-b756-711353ebbd99" msprop:FriendlyName="Fact_Deliveries" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Fact_Deliveries">
+            <xs:element name="dbo_Fact_Deliveries" msprop:DbSchemaName="dbo" msprop:design-time-name="1b370c42-93a5-4770-b756-711353ebbd99" msprop:FriendlyName="Fact_Deliveries" msprop:TableType="Table" msprop:DbTableName="Fact_Deliveries">
               <xs:complexType>
                 <xs:sequence>
                   <xs:element name="date_key" msprop:FriendlyName="date_key" msprop:DbColumnName="date_key" msprop:design-time-name="07a560f0-2619-4a48-a94f-874dbdc49cc3" type="xs:int" minOccurs="0" />
@@ -309,7 +308,7 @@
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
-            <xs:element name="dbo_Dim_Time" msprop:design-time-name="82d8b216-259f-4a26-829e-297dc2257382" msprop:FriendlyName="Dim_Time" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Time">
+            <xs:element name="dbo_Dim_Time" msprop:DbSchemaName="dbo" msprop:design-time-name="82d8b216-259f-4a26-829e-297dc2257382" msprop:FriendlyName="Dim_Time" msprop:TableType="Table" msprop:DbTableName="Dim_Time">
               <xs:complexType>
                 <xs:sequence>
                   <xs:element name="date_key" msprop:FriendlyName="date_key" msprop:DbColumnName="date_key" msprop:design-time-name="bdadba16-4aec-4618-a9ea-9f3ac932707a" type="xs:int" />
@@ -343,7 +342,7 @@
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
-            <xs:element name="dbo_Dim_Customer" msprop:design-time-name="60cacdc7-8664-45df-8c43-c04871997dda" msprop:FriendlyName="Dim_Customer" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Customer">
+            <xs:element name="dbo_Dim_Customer" msprop:DbSchemaName="dbo" msprop:design-time-name="60cacdc7-8664-45df-8c43-c04871997dda" msprop:FriendlyName="Dim_Customer" msprop:TableType="Table" msprop:DbTableName="Dim_Customer">
               <xs:complexType>
                 <xs:sequence>
                   <xs:element name="customer_key" msprop:FriendlyName="customer_key" msprop:DbColumnName="customer_key" msprop:design-time-name="929041e0-beb5-409f-9589-d75e0520c815" type="xs:int" />
@@ -401,7 +400,7 @@
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
-            <xs:element name="dbo_Dim_Driver" msprop:design-time-name="e0581572-5d15-4228-b82d-172abfc61b25" msprop:FriendlyName="Dim_Driver" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Driver">
+            <xs:element name="dbo_Dim_Driver" msprop:DbSchemaName="dbo" msprop:design-time-name="e0581572-5d15-4228-b82d-172abfc61b25" msprop:FriendlyName="Dim_Driver" msprop:TableType="Table" msprop:DbTableName="Dim_Driver">
               <xs:complexType>
                 <xs:sequence>
                   <xs:element name="driver_key" msprop:FriendlyName="driver_key" msprop:DbColumnName="driver_key" msprop:design-time-name="494ae06b-530f-48bd-b3af-fdec6318e75d" type="xs:int" />
@@ -500,7 +499,7 @@
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
-            <xs:element name="dbo_Dim_Truck" msprop:design-time-name="7e8352f9-6938-4781-ab6e-55dd99faf532" msprop:FriendlyName="Dim_Truck" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Truck">
+            <xs:element name="dbo_Dim_Truck" msprop:DbSchemaName="dbo" msprop:design-time-name="7e8352f9-6938-4781-ab6e-55dd99faf532" msprop:FriendlyName="Dim_Truck" msprop:TableType="Table" msprop:DbTableName="Dim_Truck">
               <xs:complexType>
                 <xs:sequence>
                   <xs:element name="truck_key" msprop:FriendlyName="truck_key" msprop:DbColumnName="truck_key" msprop:design-time-name="2cad7663-d1a7-4090-a790-9fa6caed8732" type="xs:int" />
@@ -567,7 +566,7 @@
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
-            <xs:element name="dbo_Dim_Facility" msprop:design-time-name="848118dd-3ee3-4b31-b18e-4f15805f0557" msprop:FriendlyName="Dim_Facility" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:DbTableName="Dim_Facility">
+            <xs:element name="dbo_Dim_Facility" msprop:DbSchemaName="dbo" msprop:design-time-name="848118dd-3ee3-4b31-b18e-4f15805f0557" msprop:FriendlyName="Dim_Facility" msprop:TableType="Table" msprop:DbTableName="Dim_Facility">
               <xs:complexType>
                 <xs:sequence>
                   <xs:element name="facility_key" msprop:FriendlyName="facility_key" msprop:DbColumnName="facility_key" msprop:design-time-name="61a4c7d0-5266-42b0-ad36-3da9b9061098" type="xs:int" />

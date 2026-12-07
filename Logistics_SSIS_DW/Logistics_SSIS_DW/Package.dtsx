@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="63"
-  DTS:VersionGUID="{AEA28664-DB22-43D0-8BCE-D068E28EA9FF}">
+  DTS:VersionBuild="64"
+  DTS:VersionGUID="{99D6DE8B-6030-4C17-94B3-7219EFCFB8A9}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -18071,7 +18071,7 @@
         <NodeLayout
           Size="148.8,41.6"
           Id="Package\Data Flow Task\Fact_Deliveries"
-          TopLeft="264.166662730277,416.166660942137" />
+          TopLeft="263.452377014471,396.284308018388" />
         <NodeLayout
           Size="148,41.6"
           Id="Package\Data Flow Task\Dim_Customer"
@@ -18284,18 +18284,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Multicast Output 1]"
-          TopLeft="338.283329085261,236.599997094274">
+          TopLeft="337.926186227358,236.599997094274">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,179.566663847864"
+              EndConnector="0,159.684310924114"
               Start="0,0"
-              End="0,172.066663847864">
+              End="0,152.184310924114">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,172.066663847864" />
+                    End="0,152.184310924114" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

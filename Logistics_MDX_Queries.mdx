@@ -1,0 +1,106 @@
+-- 1. Roll-up doanh thu, lợi nhuận, số chuyến theo Năm
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Operating Profit], [Measures].[Fact Deliveries Count]} ON COLUMNS,
+    NON EMPTY [Dim_Time].[Calendar Hierarchy].[Year].Members ON ROWS
+FROM [Logistics_Cube];
+
+-- 2. Drill-down từ Năm 2024 xuống các Quý
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Operating Profit]} ON COLUMNS,
+    NON EMPTY DrilldownLevel([Dim_Time].[Calendar Hierarchy].[Year].&[2024]) ON ROWS
+FROM [Logistics_Cube];
+
+-- 3. Slice theo Năm 2024 cho từng Loại khách hàng
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Estimated Fuel Cost], [Measures].[Operating Profit]} ON COLUMNS,
+    NON EMPTY [Dim_Customer].[Customer Type].[Customer Type].Members ON ROWS
+FROM [Logistics_Cube]
+WHERE ([Dim_Time].[Year].&[2024]);
+
+-- 4. Dice trên nhiều chiều (Năm 2023–2024 × Loại khách hàng Contract/Dedicated × Hạng VIP)
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Operating Profit]} ON COLUMNS,
+    NON EMPTY CrossJoin(
+        {[Dim_Time].[Year].&[2023], [Dim_Time].[Year].&[2024]},
+        {[Dim_Customer].[Customer Type].&[Contract], [Dim_Customer].[Customer Type].&[Dedicated]}
+    ) ON ROWS
+FROM [Logistics_Cube]
+WHERE ([Dim_Customer].[Revenue Tier].&[VIP]);
+
+-- 5a. Pivot (Bảng chéo Doanh thu theo Loại hàng hóa × Năm)
+
+SELECT
+    NON EMPTY [Dim_Time].[Year].[Year].Members ON COLUMNS,
+    NON EMPTY [Dim_Customer].[Primary Freight Type].[Primary Freight Type].Members ON ROWS
+FROM [Logistics_Cube]
+WHERE ([Measures].[Total Revenue]);
+
+-- 5b. Pivot — Xoay trục (Năm × Loại hàng hóa)
+
+SELECT
+    NON EMPTY [Dim_Customer].[Primary Freight Type].[Primary Freight Type].Members ON COLUMNS,
+    NON EMPTY [Dim_Time].[Year].[Year].Members ON ROWS
+FROM [Logistics_Cube]
+WHERE ([Measures].[Total Revenue]);
+
+-- 6. Filter — Lọc các Bang có Lợi nhuận hoạt động > 10,000,000
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Operating Profit]} ON COLUMNS,
+    NON EMPTY Filter(
+        [Dim_Facility].[State].[State].Members,
+        [Measures].[Operating Profit] > 10000000
+    ) ON ROWS
+FROM [Logistics_Cube];
+
+-- 7. TopCount — Top 10 khách hàng doanh thu cao nhất
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Operating Profit], [Measures].[Fact Deliveries Count]} ON COLUMNS,
+    TopCount(
+        [Dim_Customer].[Customer Name].[Customer Name].Members,
+        10,
+        [Measures].[Total Revenue]
+    ) ON ROWS
+FROM [Logistics_Cube];
+
+-- 8. Order — Doanh thu, quãng đường và nhiên liệu theo Hãng xe sắp xếp giảm dần
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Actual Distance Miles], [Measures].[Fuel Gallons Used]} ON COLUMNS,
+    NON EMPTY Order(
+        [Dim_Truck].[Make].[Make].Members,
+        [Measures].[Total Revenue],
+        BDESC
+    ) ON ROWS
+FROM [Logistics_Cube];
+
+-- 9. Calculated Member (WITH MEMBER) — Tính Tỷ suất lợi nhuận (Profit Margin %) theo Nhóm kinh nghiệm tài xế
+
+WITH
+    MEMBER [Measures].[Profit Margin %] AS
+        IIF([Measures].[Total Revenue] = 0, NULL, [Measures].[Operating Profit] / [Measures].[Total Revenue]),
+        FORMAT_STRING = 'Percent'
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Operating Profit], [Measures].[Profit Margin %]} ON COLUMNS,
+    NON EMPTY [Dim_Driver].[Experience Group].[Experience Group].Members ON ROWS
+FROM [Logistics_Cube];
+
+-- 10. CrossJoin + TopCount + WHERE — Top 10 cặp (Bang × Loại cơ sở) doanh thu cao nhất năm 2024
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Fact Deliveries Count]} ON COLUMNS,
+    NON EMPTY TopCount(
+        CrossJoin(
+            [Dim_Facility].[State].[State].Members,
+            [Dim_Facility].[Facility Type].[Facility Type].Members
+        ),
+        10,
+        [Measures].[Total Revenue]
+    ) ON ROWS
+FROM [Logistics_Cube]
+WHERE ([Dim_Time].[Year].&[2024]);

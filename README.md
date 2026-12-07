@@ -1,84 +1,55 @@
 # Đồ án Kho Dữ Liệu & OLAP (IS217) — Logistics Data Warehouse
 
-Dự án xây dựng hệ thống **Kho dữ liệu (Data Warehouse)**, quy trình **ETL (Python & SSIS)**, khối đa chiều **OLAP Cube (SSAS Multidimensional)** và báo cáo trực quan **Power BI** cho bài toán phân tích vận tải Logistics.
+Dự án xây dựng hoàn chỉnh 03 phần: **Kho dữ liệu & ETL/SSIS (Phần 1)**, **Khối đa chiều SSAS Multidimensional, MDX & Report trên Excel/Power BI (Phần 2)**, và **Khai phá dữ liệu trực tiếp trên Data Warehouse với Feature Selection (Phần 3)** cho hệ thống vận tải Logistics đường bộ (2022–2024).
 
 ---
 
-## 1. Cấu trúc thư mục
+## Đọc nhanh trước khi báo cáo (Dành cho thành viên nhóm)
+
+1. **[Kich_Ban_Bao_Ve_va_Giai_Thich_Do_An.md](Kich_Ban_Bao_Ve_va_Giai_Thich_Do_An.md)** — **Đọc file này trước!** Tóm tắt luồng toàn bộ 3 phần, gợi ý chia vai thuyết trình 2 người, kịch bản Live Demo 5 phút và **10 câu hỏi phản biện giảng viên hay hỏi**.
+2. **[Bao_Cao_Do_An_Kho_Du_Lieu_va_OLAP_IS217.docx](Bao_Cao_Do_An_Kho_Du_Lieu_va_OLAP_IS217.docx)** — **File Word báo cáo hoàn chỉnh cả 3 phần** (đã chèn đủ 10 bảng chuẩn & 66 hình ảnh sắc nét, chỉ cần điền tên Giảng viên & thành viên nhóm ở trang bìa là nộp được ngay).
+3. Tài liệu chi tiết từng phần:
+   - Phần 1 (SSIS & Nguồn dữ liệu): [Bao_Cao_Phan_1_SSIS.md](Bao_Cao_Phan_1_SSIS.md)
+   - Phần 2 (SSAS, MDX & Report): [Huong_Dan_Phan_2_SSAS_va_Report.md](Huong_Dan_Phan_2_SSAS_va_Report.md)
+   - Phần 3 (Data Mining & Feature Selection): [Logistics_DataMining/Bao_Cao_Phan_3_Data_Mining.md](Logistics_DataMining/Bao_Cao_Phan_3_Data_Mining.md)
+
+---
+
+## Cấu trúc thư mục dự án
 
 ```text
 .
-├── DatasetIS217/                 # Dữ liệu nguồn, script ETL Python & dữ liệu Star Schema
-│   ├── *.csv                     # 14 bảng dữ liệu nguồn (customers, loads, trips, delivery_events, ...)
-│   ├── DATABASE_SCHEMA.txt       # Mô tả lược đồ CSDL nguồn & các use case phân tích
-│   ├── etl_pipeline.py           # Pipeline Python làm sạch & chuẩn hóa Star Schema
-│   ├── verify_dw.py              # Script kiểm tra chất lượng dữ liệu sau ETL
-│   └── processed_dw/             # Dữ liệu đầu ra Star Schema (5 Dim, 1 Fact, master CSV, SQLite DB)
-├── Logistics_SSIS_DW/            # Project SSIS nạp dữ liệu vào SQL Server (Logistics_DW)
-├── Logistics_SSAS_DW/            # Project SSAS Multidimensional (Logistics_Cube) & script deploy
-└── Logistics_Report.pbix         # Báo cáo Dashboard Power BI
+├── Bao_Cao_Do_An_Kho_Du_Lieu_va_OLAP_IS217.docx   # Báo cáo Word hoàn chỉnh cả 3 phần (nộp GV)
+├── Kich_Ban_Bao_Ve_va_Giai_Thich_Do_An.md         # Kịch bản bảo vệ & 10 câu hỏi phản biện (nội bộ nhóm)
+├── Bao_Cao_Phan_1_SSIS.md                         # Tài liệu chi tiết Phần 1 (bảng chuẩn Seminar)
+├── Huong_Dan_Phan_2_SSAS_va_Report.md             # Tài liệu chi tiết Phần 2 (danh mục 50 ảnh)
+├── Logistics_MDX_Queries.mdx                      # 10 câu truy vấn MDX chuẩn (chạy trực tiếp trên SSMS)
+├── Logistics_Reports_Excel.xlsx                   # 4 Report Excel kết nối Live tới localhost\SSAS2022
+├── Logistics_Reports_SSAS.pbix                    # 4 Report Power BI kết nối Live tới localhost\SSAS2022
+├── DatasetIS217/                                  # 14 file CSV nguồn, etl_pipeline.py & processed_dw/
+├── Logistics_SSIS_DW/                             # Project SSIS (Package.dtsx) nạp Logistics_DW
+├── Logistics_SSAS_DW/                             # Project SSAS Multidimensional (Logistics_Cube)
+├── Logistics_DataMining/                          # Phần 3 Data Mining (SQL View, .py, .ipynb, 8 charts)
+│   ├── create_mining_view.sql                     # Tạo dbo.vw_Logistics_Mining (82.061 dòng sạch)
+│   ├── logistics_data_mining.py                   # Pipeline Feature Selection + K-Means + DT/RF/NB
+│   ├── Logistics_Data_Mining.ipynb                # Notebook demo code, show data thật & 8 biểu đồ
+│   ├── Bao_Cao_Phan_3_Data_Mining.md              # Phân tích chi tiết Phần 3 & cách đọc từng biểu đồ
+│   └── charts/                                    # 8 biểu đồ phân tích chất lượng cao
+└── images/                                        # Toàn bộ 58 ảnh chụp minh chứng Phần 1 & Phần 2
+    ├── 1_SSIS_ETL/                                # 8 ảnh Phần 1 (nguồn CSV, SSIS, SSMS)
+    ├── 2a_SSAS_ThietKe_va_Deploy/                 # 13 ảnh Phần 2a (DS, DSV, 5 Dim, Cube, Deploy)
+    ├── 2b_TruyVan_OLAP_Manual/                    # 18 ảnh Phần 2b (10 truy vấn OLAP thủ công)
+    ├── 2c_TruyVan_MDX/                            # 11 ảnh Phần 2c (10 câu MDX trong SSMS)
+    └── 2d_Report_Excel_va_PowerBI/                # 8 ảnh Phần 2d (4 cặp Report Excel ↔ Power BI)
 ```
 
 ---
 
-## 2. Lược đồ Kho Dữ Liệu (Star Schema)
+## Tóm tắt kết quả nổi bật
 
-* **Fact Table:** `Fact_Deliveries`
-* **Dimension Tables:**
-  * `Dim_Time`
-  * `Dim_Customer`
-  * `Dim_Driver`
-  * `Dim_Truck`
-  * `Dim_Facility`
-* **Các Measures chính trên SSAS Cube (`Logistics_Cube`):**
-  * `Weight Lbs`, `Pieces`, `Revenue`, `Fuel Surcharge`, `Accessorial Charges`
-  * `Actual Distance Miles`, `Actual Duration Hours`, `Fuel Gallons Used`, `Idle Time Hours`, `Average Mpg`
-  * `Total Revenue`, `Revenue Per Mile`, `Estimated Fuel Cost`, `Operating Profit`
-
----
-
-## 3. Hướng dẫn cài đặt & chạy trên máy mới
-
-### Yêu cầu môi trường
-* **SQL Server** + **SSIS** + **SSAS (Multidimensional Mode)**
-* **Visual Studio** (có cài SSIS & SSAS extensions / SSDT)
-* **Power BI Desktop**
-* **Python 3.x** với `pandas`, `numpy` (nếu cần chạy lại `etl_pipeline.py`)
-
-### Bước 1: Tạo Database trống trên SQL Server
-Tạo database tên **`Logistics_DW`** trên SQL Server instance của máy bạn.
-
-### Bước 2: Cập nhật Connection String theo máy của bạn
-Các file sau đang lưu đường dẫn/tên server của máy gốc (`LOQ\SQLEXPRESS`), cần đổi lại cho khớp máy bạn:
-1. **SSIS (`Logistics_SSIS_DW/Logistics_SSIS_DW/Package.dtsx`):**
-   * Đổi `Data Source=LOQ\SQLEXPRESS` thành tên SQL Server instance của máy bạn (`Initial Catalog=Logistics_DW`).
-   * Đổi đường dẫn Flat File Connection trỏ tới file `DatasetIS217\processed_dw\logistics_master.csv` trên máy bạn.
-2. **SSAS (`Logistics_SSAS_DW/Logistics_SSAS_DW/DS_Logistics_DW.ds`):**
-   * Đổi `Data Source=LOQ\SQLEXPRESS` thành tên SQL Server instance của máy bạn.
-3. **Power BI (`Logistics_Report.pbix`):**
-   * Vào *Transform data → Data source settings* để trỏ lại nguồn dữ liệu sang SQL Server / SSAS trên máy bạn.
-
-### Bước 3: Thứ tự chạy Pipeline
-1. *(Tùy chọn - dữ liệu sạch đã có sẵn trong `DatasetIS217/processed_dw/`)* Chạy lại ETL Python:
-   ```bash
-   cd DatasetIS217
-   python etl_pipeline.py
-   python verify_dw.py
-   ```
-2. Mở `Logistics_SSIS_DW/Logistics_SSIS_DW.sln` bằng Visual Studio → chạy `Package.dtsx` để nạp dữ liệu vào database `Logistics_DW`.
-3. Mở `Logistics_SSAS_DW/Logistics_SSAS_DW.sln` → **Build** → **Deploy & Process** Cube `Logistics_Cube`.
-   * Hoặc dùng script `Logistics_SSAS_DW/deploy_ssas.ps1` (lưu ý chỉnh lại phiên bản thư mục `Microsoft SQL Server\<version>\DTS\Binn` nếu máy không dùng SQL Server 2025 / version `170`).
-4. Mở `Logistics_Report.pbix` bằng Power BI Desktop và **Refresh**.
-
----
-
-## 4. Quy ước làm việc nhóm (2 người)
-
-1. **Thống nhất Schema & KPI:**
-   * Không tự ý đổi tên bảng, tên cột hoặc khóa ngoại của Star Schema (`Fact_Deliveries` và 5 bảng `Dim_*`) khi chưa báo trước, tránh gãy dây chuyền từ ETL → SSAS → Power BI.
-   * Mọi công thức KPI (On-time rate, Operating Profit, Revenue Per Mile, MPG...) cần thống nhất để số liệu giữa SSAS (MDX) và Power BI (DAX) khớp nhau.
-2. **Tránh xung đột file nhị phân / XML lớn:**
-   * Các file `Logistics_Report.pbix`, `Package.dtsx`, `Logistics_Cube.cube` rất khó merge khi 2 người sửa cùng lúc.
-   * **Luôn `git pull` trước khi làm** và **nhắn báo nhau trước khi mở sửa** các file chính ở trên.
-3. **Không commit file rác / cấu hình cá nhân:**
-   * `.gitignore` đã loại trừ `bin/`, `obj/`, `.vs/`, `.idea/`, `*.user`. Nếu đổi Connection String theo máy cá nhân, cẩn thận đừng commit đè cấu hình máy lên nhánh chính (hoặc báo nhau nếu cần giữ chung).
+- **Phần 1 — Kho dữ liệu & SSIS (`Logistics_DW`):** Nạp thành công **85.410** dòng `Fact_Deliveries` và 5 bảng Dimension (`Dim_Time`: 1.096, `Dim_Customer`: 200, `Dim_Driver`: 125, `Dim_Truck`: 93, `Dim_Facility`: 50) qua `Execute SQL Task` (TRUNCATE) → `Multicast` → `Sort (Remove duplicates)` → `OLE DB Destination`.
+- **Phần 2 — SSAS 2022 (`localhost\SSAS2022`), MDX & Report:** Đủ 4 phép toán OLAP (Roll-up, Drill-down, Slice, Dice, Pivot), 10 câu MDX (có Calculated Member `Profit Margin % ≈ 75,5%`), 4 cặp Report (Table, Matrix, Chart, 2 Group By) kết nối Live khớp 100% từng xu giữa Excel và Power BI.
+- **Phần 3 — Data Mining trên `dbo.vw_Logistics_Mining` (82.061 dòng sạch, 0 Null):**
+  - **Feature Selection (Filter ANOVA/MI + Wrapper RFE + Embedded RF):** Đồng thuận giữ **5/19 đặc trưng cốt lõi** (`actual_distance_miles`, `actual_duration_hours`, `idle_time_ratio`, `idle_time_hours`, `average_mpg`), loại 14 biến nhiễu.
+  - **100% Eager Learners (sau FS):** **Random Forest đạt 84,45%** (+1,07%, nhanh hơn 31%), **Decision Tree đạt 83,01%** (nhanh hơn 44%), **Gaussian Naive Bayes đạt 80,70%** (+0,60%, nhanh hơn 31%).
+  - **K-Means (`k=3`):** Cụm 2 (đường dài, 38,7% chuyến) tạo **63,1% tổng lợi nhuận** (\$136,85M); Cụm 0 (chuyến ngắn, 20,4% chuyến) chỉ tạo **6,7% lợi nhuận** do thời gian chờ cố định (~8,52 giờ) đẩy `idle_time_ratio` lên **54%**.
