@@ -104,3 +104,40 @@ SELECT
     ) ON ROWS
 FROM [Logistics_Cube]
 WHERE ([Dim_Time].[Year].&[2024]);
+
+-- 11. ON 0 / ON 1 + .CHILDREN + WHERE tập hợp nhiều thành viên cùng Hierarchy và khác Hierarchy
+--     Doanh thu & Lợi nhuận các thành phố thuộc bang TN và TX trong năm 2023–2024 cho khách hàng VIP
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Operating Profit]} ON 0,
+    NON EMPTY {
+        [Dim_Facility].[Facility Geography].[State].&[TN].CHILDREN,
+        [Dim_Facility].[Facility Geography].[State].&[TX].CHILDREN
+    } ON 1
+FROM [Logistics_Cube]
+WHERE (
+    {[Dim_Time].[Year].&[2023], [Dim_Time].[Year].&[2024]},
+    [Dim_Customer].[Revenue Tier].&[VIP]
+);
+
+-- 12. Mệnh đề HAVING — Lọc các Bang có Lợi nhuận hoạt động > 10,000,000 (cách viết song song với FILTER)
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Operating Profit]} ON COLUMNS,
+    NON EMPTY {[Dim_Facility].[State].[State].MEMBERS}
+    HAVING [Measures].[Operating Profit] > 10000000 ON ROWS
+FROM [Logistics_Cube];
+
+-- 13. GENERATE + CURRENTMEMBER + toán tử * + TOPCOUNT — Top 3 khách hàng doanh thu cao nhất của TỪNG NĂM
+
+SELECT
+    {[Measures].[Total Revenue], [Measures].[Fact Deliveries Count]} ON 0,
+    NON EMPTY Generate(
+        [Dim_Time].[Year].[Year].MEMBERS,
+        TopCount(
+            [Dim_Time].[Year].CurrentMember * [Dim_Customer].[Customer Name].[Customer Name].MEMBERS,
+            3,
+            [Measures].[Total Revenue]
+        )
+    ) ON 1
+FROM [Logistics_Cube];

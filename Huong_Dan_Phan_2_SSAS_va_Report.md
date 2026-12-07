@@ -57,8 +57,8 @@ Thư mục: `images/2b_TruyVan_OLAP_Manual/` (18 ảnh)
 
 ---
 
-### Mục 2c — 10 truy vấn MDX trên SSMS (1.0 điểm)
-Thư mục: `images/2c_TruyVan_MDX/` (11 ảnh — đồng bộ 1-1 với 10 câu ở Mục 2b và file `Logistics_MDX_Queries.mdx`)
+### Mục 2c — 13 truy vấn MDX trên SSMS (1.0 điểm)
+Thư mục: `images/2c_TruyVan_MDX/` (14 ảnh — đồng bộ với file `Logistics_MDX_Queries.mdx`, phủ trọn 100% các dạng trong `Introduction to MDX_KP.pdf`)
 
 | STT | Tên file | Kỹ thuật MDX sử dụng |
 | :-: | :--- | :--- |
@@ -73,6 +73,9 @@ Thư mục: `images/2c_TruyVan_MDX/` (11 ảnh — đồng bộ 1-1 với 10 câ
 | 8 | `MDX_08_Order_TruckMake.png` | `Order(..., [Measures].[Total Revenue], BDESC)` → 7 hãng xe giảm dần |
 | 9 | `MDX_09_CalculatedMember_ProfitMargin.png` | `WITH MEMBER [Measures].[Profit Margin %]` + `IIF` + `FORMAT_STRING = 'Percent'` (~75.5%) |
 | 10 | `MDX_10_CrossJoin_Top10_StateFacility_2024.png` | `TopCount(CrossJoin(...), 10, ...)` + `WHERE ([Dim_Time].[Year].&[2024])` |
+| 11 | `MDX_11_Children_MultiWhereSet.png` | `ON 0 / ON 1`, `.CHILDREN` + `WHERE` tập hợp nhiều thành viên cùng/khác Hierarchy (`TN, TX` × `2023, 2024` × `VIP`) |
+| 12 | `MDX_12_Having_StateProfit_Over10M.png` | Mệnh đề `HAVING [Measures].[Operating Profit] > 10000000 ON ROWS` (song song với `FILTER`) |
+| 13 | `MDX_13_Generate_CurrentMember_Top3PerYear.png` | `Generate(...)` + `.CurrentMember * ...` + `TopCount(..., 3, ...)` — Top 3 khách hàng của từng năm |
 
 ---
 
@@ -92,6 +95,6 @@ Thư mục: `images/2d_Report_Excel_va_PowerBI/` (8 ảnh — 4 cặp đối chi
 
 - [x] **Mục 2a (0.5đ):** Đủ 13 ảnh thiết kế Data Source, Star Schema (DSV), 5 Dimension kèm Hierarchy, Cube Structure, Dimension Usage, Deploy thành công lên `localhost\SSAS2022` và giao diện SSMS.
 - [x] **Mục 2b (1.5đ):** Đủ 10 truy vấn (18 ảnh) phủ đủ **4 phép toán OLAP** (`Roll-up`, `Drill-down`, `Slice`, `Dice`, `Pivot`), thao tác bằng tay trên SSMS Browse/Excel và các thao tác lọc dòng/cột thỏa điều kiện (`> 10,000,000`, `Top 10`, lọc thuộc tính).
-- [x] **Mục 2c (1.0đ):** Đủ 10 truy vấn MDX (11 ảnh, có xoay trục 5a/5b) chạy thực tế thành công trên `Logistics_Cube`, lưu gọn trong `Logistics_MDX_Queries.mdx`.
+- [x] **Mục 2c (1.0đ):** Đủ 13 truy vấn MDX (14 ảnh, phủ trọn 100% các dạng trong `Introduction to MDX_KP.pdf` kể cả `.CHILDREN`, `WHERE` tập hợp, `HAVING`, `GENERATE + CURRENTMEMBER`) lưu gọn trong `Logistics_MDX_Queries.mdx`.
 - [x] **Mục 2d (2.0đ):** Đủ 4 cặp Report song song trên **Excel** và **Power BI** (kết nối Live tới `localhost\SSAS2022`), thỏa đủ **Table, Matrix, Chart**, **2 Report có Group By**, và **số liệu đối chiếu trùng khớp 100% từng xu** với SSAS/MDX.
 - *(Lưu ý: Thư mục `images/_archive_cu_bo_qua/` chứa các ảnh bản nháp cũ để lưu dự phòng — không cần chèn vào báo cáo Word.)*

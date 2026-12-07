@@ -33,7 +33,7 @@
   • 17 Measures, 5 Dimensions, 5 Hierarchies                 (82.061 dòng sạch, 27 cột, 0 Null)
   • 10 truy vấn OLAP thủ công (Roll-up, Drill-down,          • Feature Selection (3 họ: ANOVA/MI + RFE + RF)
     Slice, Dice, Pivot, Filter >10M, Top 10)                   → Chọn 5/19 đặc trưng cốt lõi, bỏ 14 biến nhiễu
-  • 10 truy vấn MDX (Logistics_MDX_Queries.mdx)              • Clustering: K-Means (k=3)
+  • 13 truy vấn MDX (Logistics_MDX_Queries.mdx)              • Clustering: K-Means (k=3)
   • 4 cặp Report Connect Live khớp 100% từng xu:             • Classification (100% Eager Learners):
     Excel (Logistics_Reports_Excel.xlsx)                       Decision Tree (83,01%), Random Forest (84,45%),
     Power BI (Logistics_Reports_SSAS.pbix)                     Gaussian Naive Bayes (80,70%)
@@ -58,7 +58,7 @@
    - **Cửa sổ 3 (Excel + Power BI):** Mở sẵn `Logistics_Reports_Excel.xlsx` (sheet `R4_GroupBy_Driver`) và `Logistics_Reports_SSAS.pbix` (page `R4_GroupBy_Driver`).
    - **Cửa sổ 4 (VS Code / Jupyter):** Mở sẵn `Logistics_DataMining/Logistics_Data_Mining.ipynb` đã bấm **Run All** từ trước (có sẵn output bảng data & biểu đồ).
 2. **Thao tác demo ăn điểm:**
-   - **Demo MDX (30s):** Bôi đen Câu 6 (`Filter > 10M`), Câu 9 (`WITH MEMBER Profit Margin %`), Câu 10 (`CrossJoin + TopCount`) → bấm `F5`.
+   - **Demo MDX (30s):** Bôi đen Câu 6 (`Filter > 10M`), Câu 9 (`WITH MEMBER Profit Margin %`), Câu 12 (`HAVING`) và Câu 13 (`GENERATE + CURRENTMEMBER` Top 3 mỗi năm) → bấm `F5`.
    - **Demo Report Live (45s):** Trên Power BI và Excel Report 4, cùng đổi Slicer từ `2024` sang `2023` → chỉ giảng viên thấy số `Atlanta` ở cả hai phần mềm nhảy giống hệt nhau.
    - **Demo Data Mining (2 phút):** Kéo xuống Mục 1 (data lấy trực tiếp SQL Server), Mục 3 (bảng 19 đặc trưng → chọn 5), Mục 4.1 (bảng 10 chuyến hàng Test đối chiếu Thực tế vs Dự đoán), Mục 5 (bảng 9 chuyến đại diện 3 cụm K-Means) và mở 3 biểu đồ đắt giá nhất (`02_feature_selection_scores.png`, `03_feature_selection_before_after.png`, `06_business_patterns_why.png`).
 
